@@ -1,4 +1,3 @@
-import React from 'react';
 import MainHeader from './MainHeader';
 import ResourceMetadata from './ResourceMetadata';
 import ScriptCode from './ScriptCode';

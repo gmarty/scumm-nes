@@ -25,7 +25,7 @@ const RoomTabs = ({
           name="tabs"
           value={tabs.find((tab) => tab.current).name}
           onChange={({ target }) => setCurrentTab(target.value)}
-          className="block w-full rounded border-slate-300 focus:border-primary-500 focus:ring-primary-500">
+          className="block w-full rounded-sm border-slate-300 focus:border-primary-500 focus:ring-primary-500">
           {tabs.map((tab) => (
             <option key={tab.name}>{tab.name}</option>
           ))}
@@ -42,8 +42,8 @@ const RoomTabs = ({
               className={clsx(
                 tab.current
                   ? 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
-                  : 'text-slate-500 hover:text-slate-700 hover:dark:text-slate-300',
-                'rounded px-3 py-2 text-sm font-medium',
+                  : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300',
+                'rounded-sm px-3 py-2 text-sm font-medium',
               )}
               aria-current={tab.current ? 'page' : undefined}>
               {tab.name}

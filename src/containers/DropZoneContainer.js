@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, startTransition } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { useNavigate } from 'react-router-dom';
 import { useRomDispatch } from '../contexts/RomContext';
@@ -33,9 +33,8 @@ const DropZoneContainer = () => {
     reader.onload = async () => {
       const { hasNesHeader } = await import('../lib/romUtils');
       const { default: crc32 } = await import('../lib/crc32');
-      const { isJapaneseVersion, getResFromCrc32 } = await import(
-        '../lib/getResFromCrc32'
-      );
+      const { isJapaneseVersion, getResFromCrc32 } =
+        await import('../lib/getResFromCrc32');
 
       let arrayBuffer = reader.result;
 
@@ -84,6 +83,7 @@ const DropZoneContainer = () => {
     maxFiles: 1,
     multiple: false,
     validator,
+    onDragEnter: () => setErrorCode(null),
   });
   const navigate = useNavigate();
 
@@ -106,17 +106,27 @@ const DropZoneContainer = () => {
   }
 
   useEffect(() => {
-    if (acceptedFiles.length === 1 && prg && res) {
+    // When several files are dropped, the first one is still accepted.
+    if (
+      acceptedFiles.length === 1 &&
+      fileRejections.length === 0 &&
+      prg &&
+      res
+    ) {
       const resources = parseRom(prg, res);
-      dispatch({
-        type: 'initialised',
-        rom: { prg, res, resources },
-      });
+      // Navigations are transitions, so update the ROM in the same one. Otherwise
+      // the router renders once with the new ROM and the old URL.
+      startTransition(() => {
+        dispatch({
+          type: 'initialised',
+          rom: { prg, res, resources },
+        });
 
-      // Redirect to the first room.
-      navigate('/rooms/1');
+        // Redirect to the first room.
+        navigate('/rooms/1');
+      });
     }
-  }, [acceptedFiles, prg, res, dispatch, navigate]);
+  }, [acceptedFiles, fileRejections, prg, res, dispatch, navigate]);
 
   return (
     <Main>

@@ -23,7 +23,7 @@ const DownloadRom = ({ children }) => {
   return (
     <>
       <button
-        className="text-slate-500 transition hover:text-slate-800 hover:dark:text-slate-200"
+        className="text-slate-500 transition hover:text-slate-800 dark:hover:text-slate-200"
         onClick={() => {
           const rom = generateRomHackFile(prg, resources);
           setAHref(window.URL.createObjectURL(new Blob([rom], { type })));
@@ -37,7 +37,6 @@ const DownloadRom = ({ children }) => {
         }}>
         {children}
       </button>
-      {/* eslint-disable-next-line jsx-a11y/anchor-has-content */}
       <a
         className="hidden"
         href={aHref}

@@ -14,7 +14,7 @@ const Palettes = ({ palette, onUpdate }) => {
     colourSwatches.push(
       <li
         key={i}
-        className="ml-6 space-x-4 whitespace-nowrap pl-2">
+        className="ml-6 space-x-4 pl-2 whitespace-nowrap">
         <ColourPicker
           colourId={palette[i]}
           onPick={(newColour) => onUpdate(i, newColour)}>

@@ -28,12 +28,12 @@ const ColourPicker = ({ colourId, onPick, children }) => {
       <PopoverButton className="h-6 w-8">{children}</PopoverButton>
       <PopoverPanel
         anchor={{ to: 'bottom', gap: '0.125rem' }}
-        className="rounded bg-neutral-500 drop-shadow">
+        className="rounded-sm bg-neutral-500 drop-shadow-sm">
         <div className="mx-2 flex justify-end">
           <CloseButton
             as="button"
             type="button"
-            className="-m-2 rounded-md p-2 text-neutral-300 hover:text-neutral-100 dark:text-neutral-700 hover:dark:text-neutral-900">
+            className="-m-2 rounded-md p-2 text-neutral-300 hover:text-neutral-100 dark:text-neutral-700 dark:hover:text-neutral-900">
             <span className="sr-only">Close menu</span>
             <XMarkIcon
               strokeWidth="2"
@@ -52,9 +52,9 @@ const ColourPicker = ({ colourId, onPick, children }) => {
                 className={clsx(
                   i === selectedColour
                     ? getLuminosity(c) < 127
-                      ? 'border-2 !border-neutral-100'
+                      ? 'border-2 border-neutral-100!'
                       : 'border-2 border-neutral-900'
-                    : 'rounded-none border-0',
+                    : 'rounded-none! border-0',
                 )}
                 onClick={() => {
                   setSelectedColour(i);

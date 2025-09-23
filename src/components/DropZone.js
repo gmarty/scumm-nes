@@ -40,12 +40,12 @@ const DropZone = ({ children, isDragActive, isDragReject, errorCode }) => {
   return (
     <div
       className={clsx(
-        'relative flex h-full w-full flex-col items-center justify-center gap-2 rounded-xl p-10 outline-dashed outline-4 transition-all',
+        'relative flex h-full w-full flex-col items-center justify-center gap-2 rounded-xl p-10 outline-4 transition-all outline-dashed',
         className,
       )}>
       <ArrowDownTrayIcon className="absolute z-0 size-1/2 opacity-10" />
-      <div className="mx-6 text-balance text-center text-3xl">{label}</div>
-      <div className="mx-6 text-balance text-center text-sm opacity-75">
+      <div className="mx-6 text-center text-3xl text-balance">{label}</div>
+      <div className="mx-6 text-center text-sm text-balance opacity-75">
         A PRG file is a NES ROM file without the headers.
       </div>
       {errorMsg && (

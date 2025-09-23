@@ -22,7 +22,7 @@ const ScreenCanvasContainer = ({
       ? 'aspect-[4.375/2.133333333333333]'
       : width === 60
         ? 'aspect-[9.375/2.133333333333333]'
-        : 'aspect-[5/4]';
+        : 'aspect-5/4';
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -42,7 +42,7 @@ const ScreenCanvasContainer = ({
       height={height * 8}
       className={clsx(
         ratio,
-        'w-full rounded',
+        'w-full rounded-sm',
         isComputing ? 'opacity-0' : 'opacity-100 transition-opacity',
       )}
       style={{ maxWidth: width * 8 * zoom }}

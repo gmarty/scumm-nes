@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import ScriptCodeInstruction from './ScriptCodeInstruction.js';
 import { hex } from '../lib/utils.js';

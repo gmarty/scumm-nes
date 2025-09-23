@@ -14,7 +14,7 @@ const ResourceMetadata = ({ metadata }) => {
   );
 
   return (
-    <div className="grid w-max grid-cols-[auto_auto_auto] gap-x-2 gap-y-1 whitespace-nowrap rounded bg-slate-200 p-2 font-monocode text-xs text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+    <div className="grid w-max grid-cols-[auto_auto_auto] gap-x-2 gap-y-1 rounded-sm bg-slate-200 p-2 font-monocode text-xs whitespace-nowrap text-slate-700 dark:bg-slate-800 dark:text-slate-300">
       <div className="font-bold">payload offset:</div>
       <div className="font-mono text-right">0x{hex(metadata.offset)}</div>
       <div className="font-mono opacity-50">({metadata.offset})</div>

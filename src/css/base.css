@@ -1,6 +1,96 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Only look for class names in src/, not in the whole repository. */
+@import 'tailwindcss' source('../');
+
+@plugin '@tailwindcss/forms';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* https://github.com/system-fonts/modern-font-stacks */
+  --font-*: initial;
+  --font-systemui: system-ui, sans-serif;
+  --font-transitional: Charter, Bitstream Charter, Sitka Text, Cambria, serif;
+  --font-oldstyle:
+    Iowan Old Style, Palatino Linotype, URW Palladio L, P052, serif;
+  --font-humanist:
+    Seravek, Gill Sans Nova, Ubuntu, Calibri, DejaVu Sans, source-sans-pro,
+    sans-serif;
+  --font-geohumanist:
+    Avenir, Montserrat, Corbel, URW Gothic, source-sans-pro, sans-serif;
+  --font-classhuman: Optima, Candara, Noto Sans, source-sans-pro, sans-serif;
+  --font-neogrote:
+    Inter, Roboto, Helvetica Neue, Arial Nova, Nimbus Sans, Arial, sans-serif;
+  --font-monoslab: Nimbus Mono PS, Courier New, monospace;
+  --font-monocode:
+    ui-monospace, Cascadia Code, Source Code Pro, Menlo, Consolas,
+    DejaVu Sans Mono, monospace;
+  --font-industrial:
+    Bahnschrift, DIN Alternate, Franklin Gothic Medium, Nimbus Sans Narrow,
+    sans-serif-condensed, sans-serif;
+  --font-roundsans:
+    ui-rounded, Hiragino Maru Gothic ProN, Quicksand, Comfortaa, Manjari,
+    Arial Rounded MT, Arial Rounded MT Bold, Calibri, source-sans-pro,
+    sans-serif;
+  --font-slabserif:
+    Rockwell, Rockwell Nova, Roboto Slab, DejaVu Serif, Sitka Small, serif;
+  --font-antique:
+    Superclarendon, Bookman Old Style, URW Bookman, URW Bookman L, Georgia Pro,
+    Georgia, serif;
+  --font-didone:
+    Didot, Bodoni MT, Noto Serif Display, URW Palladio L, P052, Sylfaen, serif;
+  --font-handwritten:
+    Segoe Print, Bradley Hand, Chilanka, TSCu_Comic, casual, cursive;
+
+  --color-primary-50: #f0f9ff;
+  --color-primary-100: #e0f2fe;
+  --color-primary-200: #bae6fd;
+  --color-primary-300: #7dd3fc;
+  --color-primary-400: #38bdf8;
+  --color-primary-500: #0ea5e9;
+  --color-primary-600: #0284c7;
+  --color-primary-700: #0369a1;
+  --color-primary-800: #075985;
+  --color-primary-900: #0c4a6e;
+  --color-primary-950: #082f49;
+
+  --color-gray-50: #f8fafc;
+  --color-gray-100: #f1f5f9;
+  --color-gray-200: #e2e8f0;
+  --color-gray-300: #cbd5e1;
+  --color-gray-400: #94a3b8;
+  --color-gray-500: #64748b;
+  --color-gray-600: #475569;
+  --color-gray-700: #334155;
+  --color-gray-800: #1e293b;
+  --color-gray-900: #0f172a;
+  --color-gray-950: #020617;
+
+  --grid-template-columns-14: repeat(14, minmax(0, 1fr));
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  /* Tailwind CSS v4 also changed the cursor of buttons to `default`. */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 /* With color-scheme the UA will style some elements appropriately. */
 :root {

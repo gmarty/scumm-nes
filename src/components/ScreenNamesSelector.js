@@ -15,7 +15,7 @@ const ScreenNamesSelector = ({
 }) => {
   return (
     <>
-      <h2 className="text-xl font-semibold leading-6 text-slate-700 md:text-2xl dark:text-slate-300">
+      <h2 className="text-xl leading-6 font-semibold text-slate-700 md:text-2xl md:leading-8 dark:text-slate-300">
         Resource naming scheme
       </h2>
 
@@ -31,13 +31,13 @@ const ScreenNamesSelector = ({
               value={option}
               as={Fragment}>
               {({ focus, checked }) => (
-                <div className="flex outline-none">
+                <div className="flex outline-hidden">
                   <div
                     className={clsx(
                       'group flex size-4 cursor-pointer items-center justify-center rounded-full border',
                       focus && 'ring-2 ring-primary-600 ring-offset-1',
                       !checked
-                        ? 'bg-slate-200 hover:bg-slate-100 hover:dark:bg-slate-100'
+                        ? 'bg-slate-200 hover:bg-slate-100 dark:hover:bg-slate-100'
                         : 'bg-primary-600',
                     )}>
                     <span
@@ -50,7 +50,7 @@ const ScreenNamesSelector = ({
                   <div className="ml-3 text-sm leading-6">
                     <Label
                       as="p"
-                      className="font-medium leading-5 text-slate-900 dark:text-slate-100">
+                      className="leading-5 font-medium text-slate-900 dark:text-slate-100">
                       {option.name}
                     </Label>
                     <Description

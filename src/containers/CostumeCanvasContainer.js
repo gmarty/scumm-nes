@@ -87,7 +87,7 @@ const CostumeCanvasContainer = ({
       width={width}
       height={height}
       className={clsx(
-        'rounded',
+        'rounded-sm',
         isComputing ? 'opacity-0' : 'opacity-100 transition-opacity',
       )}
       style={{ width: width * zoom, height: height * zoom }}

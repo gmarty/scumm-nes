@@ -5,7 +5,7 @@ import { clsx } from 'clsx';
 const PaletteSelector = ({ palette, paletteOptions, setPalette }) => {
   return (
     <>
-      <h2 className="text-xl font-semibold leading-6 text-slate-700 md:text-2xl dark:text-slate-300">
+      <h2 className="text-xl leading-6 font-semibold text-slate-700 md:text-2xl md:leading-8 dark:text-slate-300">
         NES palette
       </h2>
 
@@ -19,12 +19,12 @@ const PaletteSelector = ({ palette, paletteOptions, setPalette }) => {
             value={option}
             className={({ focus, checked }) =>
               clsx(
-                'relative flex cursor-pointer flex-col gap-4 rounded-lg border bg-slate-200 p-4 text-slate-900 shadow-sm focus:outline-none dark:bg-slate-800 dark:text-slate-100',
+                'relative flex cursor-pointer flex-col gap-4 rounded-lg border bg-slate-200 p-4 text-slate-900 shadow-xs focus:outline-hidden dark:bg-slate-800 dark:text-slate-100',
                 focus
                   ? 'border-primary-600 ring-2 ring-primary-600'
                   : 'border-slate-300 dark:border-slate-700',
                 !checked
-                  ? 'hover:bg-slate-200/50 hover:dark:bg-slate-800/50'
+                  ? 'hover:bg-slate-200/50 dark:hover:bg-slate-800/50'
                   : '',
               )
             }>
@@ -35,7 +35,7 @@ const PaletteSelector = ({ palette, paletteOptions, setPalette }) => {
                     <span className="flex flex-col gap-0">
                       <Label
                         as="span"
-                        className="flex gap-1 text-sm font-medium leading-5 text-slate-900 dark:text-slate-100">
+                        className="flex gap-1 text-sm leading-5 font-medium text-slate-900 dark:text-slate-100">
                         {option.name}
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
@@ -74,7 +74,7 @@ const PaletteSelector = ({ palette, paletteOptions, setPalette }) => {
                 <Description as="span">
                   <img
                     src={option.img}
-                    className="w-48 rounded"
+                    className="w-48 rounded-sm"
                     alt={`Preview of a room with palette ${option.name}.`}
                   />
                 </Description>

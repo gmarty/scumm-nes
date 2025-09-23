@@ -6,9 +6,9 @@ import PaletteSelector from '../components/PaletteSelector';
 import NameSelector from '../components/ScreenNamesSelector';
 import { setColourTheme } from '../lib/colourThemeUtils';
 
-import digitalPrimeFbxImg from '../assets/palettes/digital-prime-fbx.png';
-import greyscaleImg from '../assets/palettes/greyscale.png';
-import dmgImg from '../assets/palettes/dmg.png';
+import digitalPrimeFbxImg from 'url:../assets/palettes/digital-prime-fbx.png';
+import greyscaleImg from 'url:../assets/palettes/greyscale.png';
+import dmgImg from 'url:../assets/palettes/dmg.png';
 
 const themeOptions = [
   { value: 'dark', name: 'Dark' },

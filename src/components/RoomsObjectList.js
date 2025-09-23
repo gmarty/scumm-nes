@@ -74,7 +74,7 @@ const RoomObject = ({
         className={clsx(
           isInspected
             ? 'text-primary-600'
-            : 'opacity-0 hover:text-slate-600 group-hover:opacity-100',
+            : 'opacity-0 group-hover:opacity-100 hover:text-slate-600',
           'size-4 cursor-pointer transition',
         )}
         onClick={() => setInspectedObject(object.id)}
@@ -88,7 +88,7 @@ const RoomObject = ({
         onMouseOver={() => setHoveredObject(object.id)}
         onMouseLeave={() => setHoveredObject(null)}
         className={clsx(
-          'group flex justify-between whitespace-nowrap pl-6 leading-4 sm:pl-8 md:pl-9 lg:pl-10 xl:pl-11',
+          'group flex justify-between pl-6 leading-4 whitespace-nowrap sm:pl-8 md:pl-9 lg:pl-10 xl:pl-11',
           isHoveredObject && 'bg-slate-300',
         )}>
         <span className={namedClass}>{name}</span>
@@ -102,7 +102,7 @@ const RoomObject = ({
       onMouseOver={() => setHoveredObject(object.id)}
       onMouseLeave={() => setHoveredObject(null)}
       className={clsx(
-        'group flex justify-between gap-1 whitespace-nowrap leading-4 sm:gap-2',
+        'group flex justify-between gap-1 leading-4 whitespace-nowrap sm:gap-2',
         isHoveredObject && 'bg-slate-300',
       )}>
       <label className={clsx('flex cursor-pointer gap-1 sm:gap-2', namedClass)}>
@@ -112,7 +112,7 @@ const RoomObject = ({
           onChange={({ target }) =>
             setSelectedObjectState(object.id, target.checked)
           }
-          className="size-4 cursor-pointer rounded border-slate-300 text-primary-600 focus:ring-primary-600"
+          className="size-4 cursor-pointer rounded-sm border-slate-300 text-primary-600 focus:ring-primary-600"
         />
         {name}
       </label>

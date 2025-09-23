@@ -29,10 +29,10 @@ const ScreenSelector = ({ rooms, titles }) => {
       as="div">
       {({ open }) => (
         <div className="relative mx-1">
-          <Label className="block px-1 font-medium leading-6 text-slate-100 sm:px-2 md:px-3 lg:px-4">
+          <Label className="block px-1 leading-6 font-medium text-slate-100 sm:px-2 md:px-3 lg:px-4">
             <h2>Screen selector</h2>
           </Label>
-          <ListboxButton className="relative w-full cursor-default rounded bg-slate-100 py-1.5 pl-3 pr-10 text-left text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 focus:outline-none focus:ring-2 focus:ring-primary-600 dark:bg-slate-900 dark:text-slate-100 dark:ring-slate-700">
+          <ListboxButton className="relative w-full cursor-default rounded-sm bg-slate-100 py-1.5 pr-10 pl-3 text-left text-slate-900 shadow-xs ring-1 ring-slate-300 ring-inset focus:ring-2 focus:ring-primary-600 focus:outline-hidden dark:bg-slate-900 dark:text-slate-100 dark:ring-slate-700">
             <span className="block truncate">
               {getScreenNameFromPathname(pathname)}
             </span>
@@ -49,10 +49,10 @@ const ScreenSelector = ({ rooms, titles }) => {
             leave="transition ease-in duration-100"
             leaveFrom="opacity-100"
             leaveTo="opacity-0">
-            <ListboxOptions className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
+            <ListboxOptions className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-sm bg-white py-1 shadow-lg ring-1 ring-black/5 focus:outline-hidden">
               <ListboxOption
                 disabled
-                className="relative block cursor-default select-none truncate py-2 pl-3 pr-9 font-semibold text-slate-900">
+                className="relative block cursor-default truncate py-2 pr-9 pl-3 font-semibold text-slate-900 select-none">
                 Title screens
               </ListboxOption>
               {titles.map(({ metadata }) => (
@@ -62,7 +62,7 @@ const ScreenSelector = ({ rooms, titles }) => {
                     clsx(
                       focus ? 'bg-primary-600 text-white' : '',
                       !focus ? 'text-slate-900' : '',
-                      'relative cursor-default select-none py-2 pl-6 pr-9',
+                      'relative cursor-default py-2 pr-9 pl-6 select-none',
                     )
                   }
                   value={`/titles/${metadata.id}`}>
@@ -95,7 +95,7 @@ const ScreenSelector = ({ rooms, titles }) => {
 
               <ListboxOption
                 disabled
-                className="relative block cursor-default select-none truncate py-2 pl-3 pr-9 font-semibold text-slate-900">
+                className="relative block cursor-default truncate py-2 pr-9 pl-3 font-semibold text-slate-900 select-none">
                 Rooms
               </ListboxOption>
               {rooms
@@ -107,7 +107,7 @@ const ScreenSelector = ({ rooms, titles }) => {
                       clsx(
                         focus ? 'bg-primary-600 text-white' : '',
                         !focus ? 'text-slate-900' : '',
-                        'relative cursor-default select-none py-2 pl-6 pr-9',
+                        'relative cursor-default py-2 pr-9 pl-6 select-none',
                       )
                     }
                     value={`/rooms/${metadata.id}`}>

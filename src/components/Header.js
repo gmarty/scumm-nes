@@ -13,7 +13,7 @@ import {
   Bars3Icon,
   XMarkIcon,
 } from '@heroicons/react/24/outline';
-import meteor from '../assets/meteor.png';
+import meteor from 'url:../assets/meteor.png';
 
 const navigation = [
   { name: 'Screens', href: '/rooms/1' },
@@ -44,7 +44,7 @@ const Header = () => {
         <div className="flex md:hidden">
           <button
             type="button"
-            className="-m-2 inline-flex items-center justify-center rounded-md p-2 text-slate-500 hover:text-slate-800 hover:dark:text-slate-200"
+            className="-m-2 inline-flex items-center justify-center rounded-md p-2 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
             onClick={() => setMobileMenuOpen(true)}>
             <span className="sr-only">Open main menu</span>
             <Bars3Icon
@@ -61,7 +61,7 @@ const Header = () => {
               <Link
                 key={item.name}
                 to={item.href}
-                className="text-sm font-semibold leading-6 text-slate-700 dark:text-slate-300">
+                className="text-sm leading-6 font-semibold text-slate-700 dark:text-slate-300">
                 {item.name}
               </Link>
             ))}
@@ -76,7 +76,7 @@ const Header = () => {
           <Link to="/settings">
             <Cog8ToothIcon
               strokeWidth="1.5"
-              className="size-6 text-slate-500 transition hover:text-slate-800 hover:dark:text-slate-200"
+              className="size-6 text-slate-500 transition hover:text-slate-800 dark:hover:text-slate-200"
             />
           </Link>
         </div>
@@ -117,7 +117,7 @@ const Header = () => {
                 />
                 <button
                   type="button"
-                  className="-m-2 rounded-md p-2 text-slate-500 hover:text-slate-800 hover:dark:text-slate-200"
+                  className="-m-2 rounded-md p-2 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
                   onClick={() => setMobileMenuOpen(false)}>
                   <span className="sr-only">Close menu</span>
                   <XMarkIcon
@@ -134,13 +134,13 @@ const Header = () => {
                       <Link
                         key={item.name}
                         to={item.href}
-                        className="-mx-3 block rounded px-3 py-2 text-base font-semibold leading-7 text-slate-700 hover:bg-slate-200 dark:text-slate-300 hover:dark:bg-slate-800"
+                        className="-mx-3 block rounded-sm px-3 py-2 text-base leading-7 font-semibold text-slate-700 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-800"
                         onClick={() => setMobileMenuOpen(false)}>
                         {item.name}
                       </Link>
                     ))}
                     <DownloadRom>
-                      <span className="-mx-3 block rounded px-3 py-2 text-base font-semibold leading-7 text-slate-700 hover:bg-slate-200 dark:text-slate-300 hover:dark:bg-slate-800">
+                      <span className="-mx-3 block rounded-sm px-3 py-2 text-base leading-7 font-semibold text-slate-700 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-800">
                         Download modified ROM
                       </span>
                     </DownloadRom>

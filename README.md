@@ -69,7 +69,7 @@ Options:
 
 ## How to contribute?
 
-To run it locally, make sure that node v20 or higher is installed, clone the repo, and install the dependencies:
+To run it locally, make sure that node v22.13 or higher is installed, clone the repo, and install the dependencies:
 
 ```sh
 npm install

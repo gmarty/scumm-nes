@@ -1,4 +1,3 @@
-// eslint-disable-next-line no-undef
 import pkg from '../../package.json';
 
 const navigation = [
@@ -49,7 +48,7 @@ const navigation = [
 const Footer = () => (
   <footer className="bg-slate-200 dark:bg-black">
     <div className="mx-auto flex max-w-7xl items-center justify-between gap-x-2 px-3 py-2 md:px-4">
-      <p className="text-balance text-center font-geohumanist text-xs text-slate-500">
+      <p className="text-center font-geohumanist text-xs text-balance text-slate-500">
         &copy; 2024 SCUMM-NES
       </p>
       <div className="flex gap-x-2 sm:gap-x-4 md:gap-x-6">
@@ -57,7 +56,7 @@ const Footer = () => (
           <a
             key={item.name}
             href={item.href}
-            className="fill-transparent stroke-slate-500 transition-all hover:stroke-slate-800 hover:dark:stroke-slate-200"
+            className="fill-transparent stroke-slate-500 transition-all hover:stroke-slate-800 dark:hover:stroke-slate-200"
             rel="me">
             <span className="sr-only">{item.name}</span>
             <item.icon
