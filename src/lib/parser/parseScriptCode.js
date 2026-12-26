@@ -386,7 +386,7 @@ const parseScriptCode = (parser, startAddress, parentOffset = 0) => {
       case 0xa2:
         scriptRow.push(getVariable(parser));
 
-        scriptRow.push(getVariableOrByte(parser, opCode & 0x20));
+        scriptRow.push(getVariableOrByte(parser, opCode & 0x80));
 
         break;
 
