@@ -69,7 +69,6 @@ const DropZoneContainer = () => {
   const dispatch = useRomDispatch();
   const [errorCode, setErrorCode] = useState(null);
   const [baseRomDialogOpened, setBaseRomDialogOpened] = useState(false);
-  const [baseRom, setBaseRom] = useState(null);
   const [prg, setPrg] = useState(null);
   const [res, setRes] = useState(null);
   const {
@@ -87,19 +86,17 @@ const DropZoneContainer = () => {
   });
   const navigate = useNavigate();
 
-  if (baseRom) {
-    (async () => {
-      const { getResFromBaseRom } = await import('../lib/getResFromCrc32');
-      const res = getResFromBaseRom(baseRom);
+  const selectBaseRom = async (baseRom) => {
+    const { getResFromBaseRom } = await import('../lib/getResFromCrc32');
+    const res = getResFromBaseRom(baseRom);
 
-      try {
-        parseRom(prg, res);
-        setRes(res);
-      } catch (err) {
-        setErrorCode('invalid-rom-file');
-      }
-    })();
-  }
+    try {
+      parseRom(prg, res);
+      setRes(res);
+    } catch (err) {
+      setErrorCode('invalid-rom-file');
+    }
+  };
 
   if (fileRejections[0] && fileRejections[0]?.errors[0]?.code && !errorCode) {
     setErrorCode(fileRejections[0].errors[0].code);
@@ -133,7 +130,7 @@ const DropZoneContainer = () => {
       <BaseRomDialog
         open={baseRomDialogOpened}
         setOpen={setBaseRomDialogOpened}
-        setBaseRom={setBaseRom}
+        onSelect={selectBaseRom}
       />
       <div
         className="h-full w-full p-4"

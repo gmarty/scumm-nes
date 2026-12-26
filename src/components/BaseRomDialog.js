@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react';
+import { Fragment, useRef } from 'react';
 import {
   Dialog,
   DialogPanel,
@@ -11,8 +11,8 @@ import { BASE_ROMS } from '../lib/getResFromCrc32';
 
 const defaultValue = 'USA'; // The USA version is the most commonly used base ROM.
 
-const BaseRomDialog = ({ open, setOpen, setBaseRom }) => {
-  const [baseRom, setInternalBaseRom] = useState(defaultValue);
+const BaseRomDialog = ({ open, setOpen, onSelect }) => {
+  const selectRef = useRef(null);
 
   return (
     <Transition
@@ -62,7 +62,7 @@ const BaseRomDialog = ({ open, setOpen, setBaseRom }) => {
                         ROM hack, select the version used as its base.
                       </p>
                     </div>
-                    <BaseRomSelector setBaseRom={setInternalBaseRom} />
+                    <BaseRomSelector ref={selectRef} />
                   </div>
                 </div>
                 <div className="mt-5 sm:mt-6">
@@ -71,7 +71,7 @@ const BaseRomDialog = ({ open, setOpen, setBaseRom }) => {
                     className="inline-flex w-full justify-center rounded-md bg-primary-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-primary-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 focus-visible:outline-solid"
                     onClick={() => {
                       setOpen(false);
-                      setBaseRom(baseRom);
+                      onSelect(selectRef.current.value);
                     }}>
                     Select base ROM version
                   </button>
@@ -85,7 +85,7 @@ const BaseRomDialog = ({ open, setOpen, setBaseRom }) => {
   );
 };
 
-const BaseRomSelector = ({ setBaseRom }) => {
+const BaseRomSelector = ({ ref }) => {
   return (
     <>
       <label
@@ -94,11 +94,11 @@ const BaseRomSelector = ({ setBaseRom }) => {
         Base ROM version
       </label>
       <select
+        ref={ref}
         id="base-rom"
         name="base-rom"
         className="mt-2 block w-full rounded-md border-0 py-1.5 pr-10 pl-3 text-gray-900 ring-1 ring-gray-300 ring-inset focus:ring-2 focus:ring-primary-600 sm:text-sm sm:leading-6"
-        defaultValue={defaultValue}
-        onChange={({ target }) => setBaseRom(target.value)}>
+        defaultValue={defaultValue}>
         {BASE_ROMS.map(({ name }) => (
           <option key={name}>{name}</option>
         ))}
