@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { hex } from '../lib/utils.js';
 
-const prettifyArguments = (operation) => {
+const prettifyArguments = (operation, idPrefix) => {
   const opCode = operation[0];
   let args = operation.slice(2);
 
@@ -63,7 +63,7 @@ const prettifyArguments = (operation) => {
       args = [
         <Link
           className="underline"
-          to={`#L${args[0]}`}>
+          to={`#${idPrefix}L${args[0]}`}>
           0x{args[0]}
         </Link>,
       ];
@@ -140,7 +140,7 @@ const prettifyArguments = (operation) => {
         args[1],
         <Link
           className="underline"
-          to={`#L${args[2]}`}>
+          to={`#${idPrefix}L${args[2]}`}>
           0x{args[2]}
         </Link>,
       ];
@@ -151,7 +151,7 @@ const prettifyArguments = (operation) => {
         args[0],
         <Link
           className="underline"
-          to={`#L${args[1]}`}>
+          to={`#${idPrefix}L${args[1]}`}>
           0x{args[1]}
         </Link>,
       ];
@@ -168,7 +168,7 @@ const prettifyArguments = (operation) => {
         args[0],
         <Link
           className="underline"
-          to={`#L${args[1]}`}>
+          to={`#${idPrefix}L${args[1]}`}>
           0x{args[1]}
         </Link>,
       ];
@@ -180,10 +180,10 @@ const prettifyArguments = (operation) => {
   return args;
 };
 
-const ScriptCodeInstruction = ({ command }) => {
+const ScriptCodeInstruction = ({ command, idPrefix }) => {
   const opCode = hex(command[0], 2);
   const instruction = command[1];
-  const args = prettifyArguments(command);
+  const args = prettifyArguments(command, idPrefix);
 
   return (
     <pre>

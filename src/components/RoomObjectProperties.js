@@ -30,10 +30,13 @@ const RoomObjectProperties = ({ object }) => {
 
       {object?.scripts?.length > 0 && <h2 className="pt-4 text-sm">Scripts</h2>}
 
-      {object?.scripts?.map(([verb, code]) => (
-        <div key={verb}>
+      {object?.scripts?.map(([verb, code], i) => (
+        <div key={i}>
           <h3>{verb}</h3>
-          <ScriptCode code={code} />
+          <ScriptCode
+            code={code}
+            idPrefix={`verb-${i}-`}
+          />
         </div>
       ))}
     </div>
