@@ -804,10 +804,14 @@ const parseScriptCode = (parser, startAddress, parentOffset = 0) => {
       case 0x5c: // dummy
       case 0x6b: // dummy
       case 0x6e: // dummy
-      case 0xab: // dummy
       case 0xdc: // dummy
       case 0xeb: // dummy
       case 0xee: // dummy
+        break;
+
+      // switchCostumeSet
+      case 0xab:
+        scriptRow.push(parser.getUint8());
         break;
 
       // cursorCommand
