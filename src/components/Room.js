@@ -1,5 +1,6 @@
 import ScreenCanvasContainer from '../containers/ScreenCanvasContainer';
 import HoveredObjects from './HoveredObjects';
+import RoomMask from './RoomMask';
 
 const Room = ({
   room,
@@ -10,6 +11,7 @@ const Room = ({
   selectedObjects,
   toggleObjectState,
   hoveredBox,
+  showMask,
 }) => {
   const { width } = room.header;
   const zoom = 2;
@@ -35,6 +37,13 @@ const Room = ({
           setHoveredObject={setHoveredObject}
           toggleObjectState={toggleObjectState}
         />
+        {showMask && (
+          <RoomMask
+            width={room.header.width}
+            height={room.header.height}
+            masktable={room.masktable}
+          />
+        )}
       </div>
     </>
   );

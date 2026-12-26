@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { useRomDispatch } from '../contexts/RomContext';
 import getScreenLabel from '../lib/getScreenLabel';
+import { getMaskRuns } from '../lib/maskUtils';
 import PrimaryColumn from '../components/PrimaryColumn';
 import Main from '../components/Main';
 import ScreenSelector from '../components/ScreenSelector';
@@ -9,6 +10,7 @@ import RoomsObjectList from '../components/RoomsObjectList';
 import RoomObjectProperties from '../components/RoomObjectProperties';
 import RoomsBoxList from '../components/RoomsBoxList';
 import Room from '../components/Room';
+import RoomMaskToggle from '../components/RoomMaskToggle';
 import RoomTabs from '../components/RoomTabs';
 import Palettes from '../components/Palettes';
 import RoomGfx from '../components/RoomGfx';
@@ -28,6 +30,7 @@ const RoomsContainer = ({ rooms, titles, roomgfx, globdata, preps }) => {
   const [hoveredObject, setHoveredObject] = useState(null);
   const [selectedObjects, setSelectedObjects] = useState([]);
   const [hoveredBox, setHoveredBox] = useState(null);
+  const [showMask, setShowMask] = useState(false);
   const [currentTab, setCurrentTab] = useState('Palettes');
   const [inspectedObject, setInspectedObject] = useState(null);
   const [previousId, setPreviousId] = useState(null);
@@ -38,6 +41,10 @@ const RoomsContainer = ({ rooms, titles, roomgfx, globdata, preps }) => {
   const roomgfc = roomgfx?.find(
     ({ metadata }) => metadata.id === room?.tileset,
   );
+
+  // Some rooms have a mask table, but no masked tiles.
+  const hasMaskedTiles =
+    !!room?.header && getMaskRuns(room.masktable, room.header.width).length > 0;
 
   // Reset the objects only when navigating to another room, not when the ROM is
   // edited (e.g. palette changes). Object.is is needed as currentId can be NaN.
@@ -135,6 +142,12 @@ const RoomsContainer = ({ rooms, titles, roomgfx, globdata, preps }) => {
               selectedObjects={selectedObjects}
               toggleObjectState={toggleObjectState}
               hoveredBox={hoveredBox}
+              showMask={showMask}
+            />
+            <RoomMaskToggle
+              showMask={showMask}
+              setShowMask={setShowMask}
+              disabled={!hasMaskedTiles}
             />
             <RoomTabs
               currentTab={currentTab}
