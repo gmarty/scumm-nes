@@ -402,10 +402,10 @@ const parseScriptCode = (parser, startAddress, parentOffset = 0) => {
         scriptRow.push(getVariableOrByte(parser, opCode & 0x40));
 
         // x
-        scriptRow.push(parser.getUint8());
+        scriptRow.push(parser.getInt8());
 
         // y
-        scriptRow.push(parser.getUint8());
+        scriptRow.push(parser.getInt8());
 
         break;
 
