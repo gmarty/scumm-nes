@@ -1,4 +1,4 @@
-#!/usr/bin/env node --experimental-json-modules
+#!/usr/bin/env node
 
 import { parseArgs } from 'node:util';
 import { basename, extname } from 'node:path';
