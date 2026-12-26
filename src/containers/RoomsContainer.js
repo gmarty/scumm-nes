@@ -22,7 +22,7 @@ const getInitialSelectedObjects = (room, globdata) =>
     ({ num }) => !!(globdata.globdata[num] & 0b10000000),
   );
 
-const RoomsContainer = ({ rooms, titles, roomgfx, globdata }) => {
+const RoomsContainer = ({ rooms, titles, roomgfx, globdata, preps }) => {
   const dispatch = useRomDispatch();
   const { id } = useParams();
   const [hoveredObject, setHoveredObject] = useState(null);
@@ -162,7 +162,10 @@ const RoomsContainer = ({ rooms, titles, roomgfx, globdata }) => {
               />
             )}
             {currentTab === 'Object properties' && (
-              <RoomObjectProperties object={room.objects[inspectedObject]} />
+              <RoomObjectProperties
+                object={room.objects[inspectedObject]}
+                preps={preps.preps}
+              />
             )}
           </>
         )}

@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect } from 'react';
 import { clsx } from 'clsx';
 import { getPalette } from '../lib/paletteUtils';
+import { isObjectDrawn } from '../lib/objectUtils';
 
 // Display a screen on a canvas. Used by rooms and title screens.
 
@@ -75,7 +76,12 @@ const draw = (
     const height = object?.height;
 
     // The coordinates can be 0 for objects on the left or top edge of a room.
-    if (!selectedObjects[i] || !object || !objectImage?.tiles) {
+    if (!object || !objectImage?.tiles) {
+      continue;
+    }
+
+    // Skip the objects hidden by the state of their parent (e.g. closed door).
+    if (!isObjectDrawn(room.objects, selectedObjects, i)) {
       continue;
     }
 

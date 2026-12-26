@@ -235,7 +235,9 @@ const parseRooms = (arrayBuffer, i = 0, offset = 0, characters = {}) => {
     const objWidth = objectsParser.getUint8();
     const objParent = objectsParser.getUint8();
     const objWalkToX = objectsParser.getUint8();
-    const objWalkToY = objectsParser.getUint8() & 0x1f;
+    const walkToYByte = objectsParser.getUint8();
+    const objWalkToY = walkToYByte & 0x1f;
+    const objPreposition = walkToYByte >> 5;
     const byte2 = objectsParser.getUint8();
     const objActorDir = byte2 & 0x07;
     const objHeight = (byte2 & 0xf8) / 8;
@@ -355,6 +357,7 @@ const parseRooms = (arrayBuffer, i = 0, offset = 0, characters = {}) => {
       height: objHeight,
       walkToX: objWalkToX,
       walkToY: objWalkToY,
+      preposition: objPreposition,
       actorDir: objActorDir,
       nameOffs: objNameOffs,
       name: objName,

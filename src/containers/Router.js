@@ -44,6 +44,7 @@ const Router = () => {
             titles={resources.titles}
             roomgfx={resources.roomgfx}
             globdata={resources.globdata[0]}
+            preps={resources.preps[0]}
           />
         }>
         <Route
@@ -54,6 +55,7 @@ const Router = () => {
               titles={resources.titles}
               roomgfx={resources.roomgfx}
               globdata={resources.globdata[0]}
+              preps={resources.preps[0]}
             />
           }
         />

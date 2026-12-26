@@ -1,6 +1,7 @@
 import { clsx } from 'clsx';
 import ColumnListHeader from './ColumnListHeader';
 import ColumnListItem from './ColumnListItem';
+import { getObjectName } from '../lib/objectUtils';
 import { MagnifyingGlassCircleIcon as InspectIcon } from '@heroicons/react/16/solid';
 
 const RoomsObjectList = ({
@@ -63,8 +64,7 @@ const RoomObject = ({
   isInspected,
   setInspectedObject,
 }) => {
-  // Trim the final @.
-  const name = object.name.replace(/@+$/, '') || 'Unnamed object';
+  const name = getObjectName(object) || 'Unnamed object';
   const namedClass = object.name ? 'first-letter:capitalize' : 'italic';
 
   const InspectorButton = () => (
