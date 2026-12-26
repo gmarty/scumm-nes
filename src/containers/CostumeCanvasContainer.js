@@ -111,7 +111,8 @@ const draw = (
   ctx.fillStyle = 'lightgrey';
   ctx.fillRect(0, 0, width, height);
 
-  for (let i = 0; i < spritesNum; i++) {
+  // Start with the last sprite, as the first ones are displayed on top.
+  for (let i = spritesNum - 1; i >= 0; i--) {
     const { x, y, tile, flip, paletteId } = sprdata[offset + i];
 
     const pal = getPalette([
