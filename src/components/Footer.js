@@ -49,7 +49,7 @@ const Footer = () => (
   <footer className="bg-slate-200 dark:bg-black">
     <div className="mx-auto flex max-w-7xl items-center justify-between gap-x-2 px-3 py-2 md:px-4">
       <p className="text-center font-geohumanist text-xs text-balance text-slate-500">
-        &copy; 2024 SCUMM-NES
+        &copy; 2026 SCUMM-NES
       </p>
       <div className="flex gap-x-2 sm:gap-x-4 md:gap-x-6">
         {navigation.map((item) => (
