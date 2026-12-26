@@ -105,14 +105,20 @@ const roomNametable = [
   ],
 ];
 
+// Rooms that are 28 tiles wide are padded with 0x00 on the right.
+const narrowRoomNametable = roomNametable.map((row) => [
+  ...row.slice(0, 30),
+  ...Array(34).fill(0),
+]);
+
 describe('serialiseRoomNametable', () => {
   it('should return an instance of ArrayBuffer.', () => {
-    const buffer = serialiseRoomNametable(roomNametable);
+    const buffer = serialiseRoomNametable(roomNametable, 60);
     assert.ok(buffer instanceof ArrayBuffer);
   });
 
   it('should serialise a room gfx nametable.', () => {
-    const buffer = serialiseRoomNametable(roomNametable);
+    const buffer = serialiseRoomNametable(roomNametable, 60);
     const view = new DataView(buffer);
 
     assert.equal(view.getUint8(0x00), 0x87); // 7 times different bytes.
@@ -128,9 +134,17 @@ describe('serialiseRoomNametable', () => {
   });
 
   it('should be the inverse of parseRoomNametable.', () => {
-    const buffer = serialiseRoomNametable(roomNametable);
+    const buffer = serialiseRoomNametable(roomNametable, 60);
     const { nametable } = parseRoomNametable(buffer, 0, 60);
 
     assert.deepEqual(roomNametable, nametable);
+  });
+
+  it('should be the inverse of parseRoomNametable for short rooms.', () => {
+    const buffer = serialiseRoomNametable(narrowRoomNametable, 28);
+    const { nametable, nametableMap } = parseRoomNametable(buffer, 0, 28);
+
+    assert.deepEqual(narrowRoomNametable, nametable);
+    assert.equal(nametableMap.to, buffer.byteLength);
   });
 });

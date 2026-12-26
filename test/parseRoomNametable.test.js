@@ -104,7 +104,7 @@ describe('parseRoomNametable', () => {
   it('should be the inverse of serialiseRoomNametable.', () => {
     const initialBuffer = roomNametableBuffer();
     const { nametable } = parseRoomNametable(initialBuffer, 0, 60);
-    const buffer = serialiseRoomNametable(nametable);
+    const buffer = serialiseRoomNametable(nametable, 60);
 
     assert.deepEqual(initialBuffer, buffer);
   });
