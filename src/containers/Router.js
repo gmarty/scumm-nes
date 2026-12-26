@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Navigate, Routes, Route } from 'react-router-dom';
 import { useRom } from '../contexts/RomContext';
 import RoomsContainer from './RoomsContainer';
 import CostumesContainer from './CostumesContainer';
@@ -175,6 +175,15 @@ const Router = () => {
       <Route
         path="/settings"
         element={<SettingsContainer />}
+      />
+      <Route
+        path="*"
+        element={
+          <Navigate
+            to="/rooms/1"
+            replace
+          />
+        }
       />
     </Routes>
   );

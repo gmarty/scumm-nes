@@ -84,10 +84,6 @@ const RoomsContainer = ({ rooms, titles, roomgfx, globdata }) => {
     });
   };
 
-  if (room && !room.header) {
-    return null;
-  }
-
   return (
     <>
       <PrimaryColumn>
@@ -118,6 +114,13 @@ const RoomsContainer = ({ rooms, titles, roomgfx, globdata }) => {
       <Main>
         {!room ? (
           <h1>Rooms</h1>
+        ) : !room.header ? (
+          <>
+            <MainHeader
+              title={getScreenLabel('room', room.metadata.id, true)}
+            />
+            <p>This room is empty.</p>
+          </>
         ) : (
           <>
             <MainHeader title={getScreenLabel('room', room.metadata.id, true)}>

@@ -1,6 +1,18 @@
 import { Link } from 'react-router-dom';
 import { hex } from '../lib/utils.js';
 
+// Ids stored in variables are only known when the game runs, so they have no link.
+const ResourceLink = ({ path, id, children }) =>
+  !String(id).toUpperCase().startsWith('VAR') ? (
+    <Link
+      className="underline"
+      to={`${path}${id}`}>
+      {children}
+    </Link>
+  ) : (
+    children
+  );
+
 const prettifyArguments = (operation, idPrefix) => {
   const opCode = operation[0];
   let args = operation.slice(2);
@@ -10,29 +22,23 @@ const prettifyArguments = (operation, idPrefix) => {
     case 0x0c:
     case 0x8c:
       if (args[0].endsWith('Costume')) {
-        // Note: The link goes to costume set 0. The actual costume set used can't be determined statically.
-        args = [
-          <Link
-            className="underline"
-            to={`/costumes/0/${args[1]}`}>
-            {args[0]}({args[1]})
-          </Link>,
-        ];
+        // No link, the costume set in use is only known when the game runs.
+        args = [`${args[0]}(${args[1]})`];
       } else if (args[0].endsWith('Room')) {
         args = [
-          <Link
-            className="underline"
-            to={`/rooms/${args[1]}`}>
+          <ResourceLink
+            path="/rooms/"
+            id={args[1]}>
             {args[0]}({args[1]})
-          </Link>,
+          </ResourceLink>,
         ];
       } else if (args[0].endsWith('Script')) {
         args = [
-          <Link
-            className="underline"
-            to={`/scripts/${args[1]}`}>
+          <ResourceLink
+            path="/scripts/"
+            id={args[1]}>
             {args[0]}({args[1]})
-          </Link>,
+          </ResourceLink>,
         ];
       }
       break;
@@ -45,27 +51,17 @@ const prettifyArguments = (operation, idPrefix) => {
         args = [args[0], `${args[1]}(${args[3]}, ${args[2]})`];
       } else if (args[1] === 'Name') {
         args = [args[0], `${args[1]}("${args[2]}")`];
-      } else if (args[1] === 'Costume') {
-        // Note: The link goes to costume set 0. The actual costume set used can't be determined statically.
-        args = [
-          args[0],
-          <Link
-            className="underline"
-            to={`/costumes/0/${args[2]}`}>
-            {args[1]}({args[2]})
-          </Link>,
-        ];
       } else {
         args = [args[0], `${args[1]}(${args[2]})`];
       }
       break;
     case 0x18: // goTo
       args = [
-        <Link
-          className="underline"
-          to={`#${idPrefix}L${args[0]}`}>
+        <ResourceLink
+          path={`#${idPrefix}L`}
+          id={args[0]}>
           0x{args[0]}
-        </Link>,
+        </ResourceLink>,
       ];
       break;
     // loadRoomWithEgo
@@ -75,11 +71,11 @@ const prettifyArguments = (operation, idPrefix) => {
     case 0xe4:
       args = [
         args[0],
-        <Link
-          className="underline"
-          to={`/rooms/${args[1]}`}>
+        <ResourceLink
+          path="/rooms/"
+          id={args[1]}>
           {args[1]}
-        </Link>,
+        </ResourceLink>,
         args[2],
         args[3],
       ];
@@ -88,11 +84,11 @@ const prettifyArguments = (operation, idPrefix) => {
     case 0x72:
     case 0xf2:
       args = [
-        <Link
-          className="underline"
-          to={`/rooms/${args[0]}`}>
+        <ResourceLink
+          path="/rooms/"
+          id={args[0]}>
           {args[0]}
-        </Link>,
+        </ResourceLink>,
       ];
       break;
     // putActorInRoom
@@ -102,11 +98,11 @@ const prettifyArguments = (operation, idPrefix) => {
     case 0xed:
       args = [
         args[0],
-        <Link
-          className="underline"
-          to={`/rooms/${args[1]}`}>
+        <ResourceLink
+          path="/rooms/"
+          id={args[1]}>
           {args[1]}
-        </Link>,
+        </ResourceLink>,
       ];
       break;
     case 0x42: // startScript
@@ -116,11 +112,11 @@ const prettifyArguments = (operation, idPrefix) => {
     case 0x4a: // chainScript
     case 0xca:
       args = [
-        <Link
-          className="underline"
-          to={`/scripts/${args[0]}`}>
+        <ResourceLink
+          path="/scripts/"
+          id={args[0]}>
           {args[0]}
-        </Link>,
+        </ResourceLink>,
       ];
       break;
     case 0x48: // isEqual
@@ -138,22 +134,22 @@ const prettifyArguments = (operation, idPrefix) => {
       args = [
         args[0],
         args[1],
-        <Link
-          className="underline"
-          to={`#${idPrefix}L${args[2]}`}>
+        <ResourceLink
+          path={`#${idPrefix}L`}
+          id={args[2]}>
           0x{args[2]}
-        </Link>,
+        </ResourceLink>,
       ];
       break;
     case 0x28: // equalZero
     case 0xa8: // notEqualZero
       args = [
         args[0],
-        <Link
-          className="underline"
-          to={`#${idPrefix}L${args[1]}`}>
+        <ResourceLink
+          path={`#${idPrefix}L`}
+          id={args[1]}>
           0x{args[1]}
-        </Link>,
+        </ResourceLink>,
       ];
       break;
     case 0x3f: // ifNotState01
@@ -174,11 +170,11 @@ const prettifyArguments = (operation, idPrefix) => {
     case 0xcf: // ifState08
       args = [
         args[0],
-        <Link
-          className="underline"
-          to={`#${idPrefix}L${args[1]}`}>
+        <ResourceLink
+          path={`#${idPrefix}L`}
+          id={args[1]}>
           0x{args[1]}
-        </Link>,
+        </ResourceLink>,
       ];
       break;
 
