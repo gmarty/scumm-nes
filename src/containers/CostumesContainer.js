@@ -61,6 +61,24 @@ const CostumesContainer = ({
     return null;
   }
 
+  // Costume set 1 has no animations, so use the location of its sprites instead.
+  const getSpritesMetadata = () => {
+    const from = sprdesc[currentSetId].sprdesc[costumeId];
+    const spritesNum = sprlens[currentSetId].sprlens
+      .slice(from, from + frameNum)
+      .reduce((sum, length) => sum + length, 0);
+
+    return {
+      id: currentId,
+      offset:
+        sprdata[currentSetId].metadata.offset +
+        sproffs[currentSetId].sproffs[from],
+      size: spritesNum * 3, // 3 bytes per sprite.
+    };
+  };
+
+  const metadata = currentSetId === 0 ? costume.metadata : getSpritesMetadata();
+
   return (
     <>
       <PrimaryColumn>
@@ -73,7 +91,7 @@ const CostumesContainer = ({
 
       <Main>
         <MainHeader title={getCostumeLabel(currentSetId, currentId, true)}>
-          <ResourceMetadata metadata={costume.metadata} />
+          <ResourceMetadata metadata={metadata} />
         </MainHeader>
         {currentSetId === 0 ? (
           <div className="space-y-4">
