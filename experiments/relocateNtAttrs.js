@@ -73,7 +73,6 @@ for (let i = 0; i < roomNum; i++) {
 
   // Nametable
   ({ from, to } = resources.map.find(({ type }) => type === 'nametable'));
-  from += 17; // Skip the tileset id and palette.
   const nametableLength = to - from;
   const nametableBuffer = roomBuffer.slice(from, to);
   for (let i = offset + from; i < offset + to; i++) {
