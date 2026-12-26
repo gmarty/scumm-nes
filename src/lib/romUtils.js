@@ -45,14 +45,15 @@ const prependNesHeader = (prg) => {
 
 // Overwrite part of a ROM with a buffer at a given offset.
 // Return true if some data were overwritten.
+// Throw, leaving the ROM untouched, if the buffer doesn't fit in `length` bytes.
 const inject = (rom, buffer, offset = 0, length = null) => {
   if (buffer.byteLength === 0) {
     return false;
   }
 
   if (Number.isInteger(length) && buffer.byteLength > length) {
-    console.warn(
-      'Injected buffer is larger than allocated space. This may result in malfunctions.',
+    throw new RangeError(
+      `Injected buffer (${buffer.byteLength} bytes) is larger than allocated space (${length} bytes).`,
     );
   }
 
