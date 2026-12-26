@@ -69,18 +69,13 @@ const draw = (
   for (let i = selectedObjects.length - 1; i >= 0; i--) {
     const object = room?.objects[i];
     const objectImage = room?.objectImages[i];
-    const x = object?.x; // Can be 0?
-    const y = object?.y; // Can be 0?
+    const x = object?.x;
+    const y = object?.y;
     const width = object?.width;
     const height = object?.height;
 
-    if (
-      !selectedObjects[i] ||
-      !objectImage ||
-      !objectImage?.tiles ||
-      !x ||
-      !y
-    ) {
+    // The coordinates can be 0 for objects on the left or top edge of a room.
+    if (!selectedObjects[i] || !object || !objectImage?.tiles) {
       continue;
     }
 

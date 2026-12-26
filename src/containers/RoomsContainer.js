@@ -16,6 +16,12 @@ import RoomScripts from '../components/RoomScripts';
 import MainHeader from '../components/MainHeader';
 import ResourceMetadata from '../components/ResourceMetadata';
 
+// Return whether each object of a room is visible when the game starts.
+const getInitialSelectedObjects = (room, globdata) =>
+  (room?.objects ?? []).map(
+    ({ num }) => !!(globdata.globdata[num] & 0b10000000),
+  );
+
 const RoomsContainer = ({ rooms, titles, roomgfx, globdata }) => {
   const dispatch = useRomDispatch();
   const { id } = useParams();
@@ -23,32 +29,23 @@ const RoomsContainer = ({ rooms, titles, roomgfx, globdata }) => {
   const [selectedObjects, setSelectedObjects] = useState([]);
   const [hoveredBox, setHoveredBox] = useState(null);
   const [currentTab, setCurrentTab] = useState('Palettes');
-  const [room, setRoom] = useState(null);
   const [inspectedObject, setInspectedObject] = useState(null);
+  const [previousId, setPreviousId] = useState(null);
 
   const currentId = typeof id === 'undefined' ? null : parseInt(id, 10);
+  const room = rooms.find(({ metadata }) => metadata.id === currentId) || null;
   const baseTiles = roomgfx?.find(({ metadata }) => metadata.id === 0);
   const roomgfc = roomgfx?.find(
     ({ metadata }) => metadata.id === room?.tileset,
   );
 
-  useEffect(() => {
-    const room =
-      rooms.find(({ metadata }) => metadata.id === currentId) || null;
-    setRoom(room);
-
-    // Clear the selected objects when the room changes.
-    const selectedObjects = Array(room?.header?.objectsNum || 0);
-    for (let i = 0; i < selectedObjects.length; i++) {
-      const objNum = room.objects[i].num;
-      const initialState = globdata.globdata[objNum];
-      selectedObjects[i] = !!(initialState & 0b10000000);
-    }
-    setSelectedObjects(selectedObjects);
-
-    // Reset the inspected object when the room changes.
+  // Reset the objects only when navigating to another room, not when the ROM is
+  // edited (e.g. palette changes). Object.is is needed as currentId can be NaN.
+  if (!Object.is(currentId, previousId)) {
+    setPreviousId(currentId);
+    setSelectedObjects(getInitialSelectedObjects(room, globdata));
     setInspectedObject(null);
-  }, [currentId, globdata, rooms]);
+  }
 
   useEffect(() => {
     if (inspectedObject !== null) {
