@@ -157,13 +157,21 @@ const prettifyArguments = (operation, idPrefix) => {
       ];
       break;
     case 0x3f: // ifNotState01
+    case 0xbf: // ifNotState01
     case 0x5f: // ifNotState02
+    case 0xdf: // ifNotState02
     case 0x2f: // ifNotState04
+    case 0xaf: // ifNotState04
     case 0x0f: // ifNotState08
+    case 0x8f: // ifNotState08
     case 0x7f: // ifState01
+    case 0xff: // ifState01
     case 0x1f: // ifState02
+    case 0x9f: // ifState02
     case 0x6f: // ifState04
+    case 0xef: // ifState04
     case 0x4f: // ifState08
+    case 0xcf: // ifState08
       args = [
         args[0],
         <Link
