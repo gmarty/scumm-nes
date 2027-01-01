@@ -46,6 +46,13 @@ const getOffset = (parser, startAddress) => {
 const parseScriptCode = (parser, startAddress, parentOffset = 0) => {
   const script = [];
   let stop = false;
+  let furthestJump = -1;
+
+  const getJumpTarget = () => {
+    const target = getOffset(parser, startAddress);
+    furthestJump = Math.max(furthestJump, parseInt(target, 16));
+    return target;
+  };
 
   do {
     const scriptRow = [];
@@ -301,11 +308,7 @@ const parseScriptCode = (parser, startAddress, parentOffset = 0) => {
 
       // goto
       case 0x18:
-        {
-          const offset = parser.getUint16();
-          const currentRow = parser.pointer - startAddress;
-          scriptRow.push(hex((currentRow + offset) % 0x10000, 4));
-        }
+        scriptRow.push(getJumpTarget());
 
         break;
 
@@ -684,7 +687,7 @@ const parseScriptCode = (parser, startAddress, parentOffset = 0) => {
         // Object Id
         scriptRow.push(getVariableOrWord(parser, opCode & 0x80));
 
-        scriptRow.push(getOffset(parser, startAddress));
+        scriptRow.push(getJumpTarget());
 
         break;
 
@@ -698,9 +701,24 @@ const parseScriptCode = (parser, startAddress, parentOffset = 0) => {
       case 0xc2:
       // stopScript
       case 0x62:
-      case 0xe2:
-        scriptRow.push(getVariableOrByte(parser, opCode & 0x80));
+      case 0xe2: {
+        const scriptId = getVariableOrByte(parser, opCode & 0x80);
+        scriptRow.push(scriptId);
+
+        // `stopScript 0` stops the current script. What follows is unreachable
+        // unless it is jumped to (e.g. script 59 ends with a leftover string).
+        // A closing stopObjectCode is still decoded.
+        if (
+          opCode === 0x62 &&
+          scriptId === 0 &&
+          furthestJump < parser.pointer - startAddress &&
+          (parser.pointer >= parser.length ||
+            ![0x00, 0xa0].includes(parser.peekUint8()))
+        ) {
+          stop = true;
+        }
         break;
+      }
 
       // getActorX
       case 0x43:
@@ -760,7 +778,7 @@ const parseScriptCode = (parser, startAddress, parentOffset = 0) => {
           scriptRow.push(getVariableOrWord(parser, opCode & 0x80));
         }
 
-        scriptRow.push(getOffset(parser, startAddress));
+        scriptRow.push(getJumpTarget());
 
         break;
 

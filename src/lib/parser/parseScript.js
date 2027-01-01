@@ -31,11 +31,6 @@ const parseScript = (arrayBuffer, i, offset = 0, characters = {}) => {
     unk2,
   };
 
-  // Skip script 59 and 90 as they seem to be corrupted
-  if (i === 0x3b || i === 0x5a) {
-    return { metadata, header, code: [] };
-  }
-
   const code = parseScriptCode(parser, 0x0004);
 
   return { metadata, header, code };
