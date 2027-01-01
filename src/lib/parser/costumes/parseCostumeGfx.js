@@ -11,7 +11,8 @@ const parseCostumeGfx = (arrayBuffer, i = 0, offset = 0) => {
     decompressedSize: 0,
   };
 
-  const numberOfTiles = parser.getUint8();
+  // The number of tiles is stored in a byte, 0 means 256 tiles.
+  const numberOfTiles = parser.getUint8() || 256;
 
   const gfx = [];
   while (parser.pointer < arrayBuffer.byteLength) {
