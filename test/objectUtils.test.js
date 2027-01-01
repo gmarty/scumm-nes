@@ -5,6 +5,7 @@ import {
   getActorDirection,
   getObjectPreposition,
   isObjectDrawn,
+  getJumpScriptId,
 } from '../src/lib/objectUtils.js';
 
 describe('getObjectName', () => {
@@ -72,5 +73,25 @@ describe('isObjectDrawn', () => {
       isObjectDrawn([{ parent: 9, parentState: 0 }], [true], 0),
       false,
     );
+  });
+});
+
+describe('getJumpScriptId', () => {
+  const scripts = [
+    ['Open', [[0x14, []]]],
+    ['Close', [[0x16, []]]],
+    ['Any verb', [[0x16, []]]],
+  ];
+
+  it('should prefer the current script.', () => {
+    assert.equal(getJumpScriptId(scripts, 2, '0016'), 2);
+  });
+
+  it('should find the target in the script of another verb.', () => {
+    assert.equal(getJumpScriptId(scripts, 1, '0014'), 0);
+  });
+
+  it('should default to the current script.', () => {
+    assert.equal(getJumpScriptId(scripts, 1, '00ff'), 1);
   });
 });

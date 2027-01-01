@@ -13,7 +13,7 @@ const ResourceLink = ({ path, id, children }) =>
     children
   );
 
-const prettifyArguments = (operation, idPrefix) => {
+const prettifyArguments = (operation, getJumpIdPrefix) => {
   const opCode = operation[0];
   let args = operation.slice(2);
 
@@ -58,7 +58,7 @@ const prettifyArguments = (operation, idPrefix) => {
     case 0x18: // goTo
       args = [
         <ResourceLink
-          path={`#${idPrefix}L`}
+          path={`#${getJumpIdPrefix(args[0])}L`}
           id={args[0]}>
           0x{args[0]}
         </ResourceLink>,
@@ -135,7 +135,7 @@ const prettifyArguments = (operation, idPrefix) => {
         args[0],
         args[1],
         <ResourceLink
-          path={`#${idPrefix}L`}
+          path={`#${getJumpIdPrefix(args[2])}L`}
           id={args[2]}>
           0x{args[2]}
         </ResourceLink>,
@@ -146,7 +146,7 @@ const prettifyArguments = (operation, idPrefix) => {
       args = [
         args[0],
         <ResourceLink
-          path={`#${idPrefix}L`}
+          path={`#${getJumpIdPrefix(args[1])}L`}
           id={args[1]}>
           0x{args[1]}
         </ResourceLink>,
@@ -171,7 +171,7 @@ const prettifyArguments = (operation, idPrefix) => {
       args = [
         args[0],
         <ResourceLink
-          path={`#${idPrefix}L`}
+          path={`#${getJumpIdPrefix(args[1])}L`}
           id={args[1]}>
           0x{args[1]}
         </ResourceLink>,
@@ -184,10 +184,10 @@ const prettifyArguments = (operation, idPrefix) => {
   return args;
 };
 
-const ScriptCodeInstruction = ({ command, idPrefix }) => {
+const ScriptCodeInstruction = ({ command, getJumpIdPrefix }) => {
   const opCode = hex(command[0], 2);
   const instruction = command[1];
-  const args = prettifyArguments(command, idPrefix);
+  const args = prettifyArguments(command, getJumpIdPrefix);
 
   return (
     <pre>

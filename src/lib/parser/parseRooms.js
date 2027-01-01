@@ -5,8 +5,8 @@ import parsePalette from './parsePalette.js';
 import parseRoomAttributes from './room/parseRoomAttributes.js';
 import parseRoomBoxes from './room/parseRoomBoxes.js';
 import parseRoomMatrix from './room/parseRoomMatrix.js';
+import parseRoomObjectScripts from './room/parseRoomObjectScripts.js';
 import parseScriptCode from './parseScriptCode.js';
-import { verbs } from '../opcodes.js';
 
 const assert = console.assert;
 
@@ -265,31 +265,11 @@ const parseRooms = (arrayBuffer, i = 0, offset = 0, characters = {}) => {
       objName += char;
     }
 
-    // Parse object script offsets.
-    const objectScriptOffsParser = new Parser(
-      arrayBuffer.slice(objectOffs + 0x0f, objectOffs + objectSize),
+    // Parse object scripts.
+    const { scripts } = parseRoomObjectScripts(
+      arrayBuffer.slice(objectOffs, objectOffs + objectSize),
+      characters,
     );
-    const scripts = [];
-    while (objectScriptOffsParser.pointer < objectSize) {
-      const verbId = objectScriptOffsParser.getUint8();
-      if (verbId === 0) {
-        // End of objects scripts (usually beginning of name offset).
-        break;
-      }
-
-      const objectScriptStart = objectScriptOffsParser.getUint8();
-
-      const scriptOffsParser = new Parser(
-        arrayBuffer.slice(
-          objectOffs + objectScriptStart,
-          objectOffs + objectScriptStart + objectSize,
-        ),
-        characters,
-      );
-
-      const script = parseScriptCode(scriptOffsParser, 0, 0);
-      scripts.push([verbs[verbId] ?? `(${verbId})`, script]);
-    }
 
     // Parse object images.
     let tiles;

@@ -48,6 +48,9 @@ const parseScriptCode = (parser, startAddress, parentOffset = 0) => {
   let stop = false;
   let furthestJump = -1;
 
+  // Make the addresses relative to the parent (e.g. the object of a script).
+  startAddress -= parentOffset;
+
   const getJumpTarget = () => {
     const target = getOffset(parser, startAddress);
     furthestJump = Math.max(furthestJump, parseInt(target, 16));

@@ -3,7 +3,11 @@ import { Link, useLocation } from 'react-router-dom';
 import ScriptCodeInstruction from './ScriptCodeInstruction.js';
 import { hex } from '../lib/utils.js';
 
-const ScriptCode = ({ code, idPrefix = '' }) => {
+const ScriptCode = ({
+  code,
+  idPrefix = '',
+  getJumpIdPrefix = () => idPrefix,
+}) => {
   const ref = useRef(null);
   const location = useLocation();
 
@@ -33,7 +37,7 @@ const ScriptCode = ({ code, idPrefix = '' }) => {
           </Link>
           <ScriptCodeInstruction
             command={command}
-            idPrefix={idPrefix}
+            getJumpIdPrefix={getJumpIdPrefix}
           />
         </div>
       ))}

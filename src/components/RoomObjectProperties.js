@@ -3,6 +3,7 @@ import {
   getObjectName,
   getActorDirection,
   getObjectPreposition,
+  getJumpScriptId,
 } from '../lib/objectUtils';
 
 const RoomObjectProperties = ({ object, preps }) => {
@@ -61,6 +62,9 @@ const RoomObjectProperties = ({ object, preps }) => {
           <ScriptCode
             code={code}
             idPrefix={`verb-${i}-`}
+            getJumpIdPrefix={(target) =>
+              `verb-${getJumpScriptId(object.scripts, i, target)}-`
+            }
           />
         </div>
       ))}

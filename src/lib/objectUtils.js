@@ -38,9 +38,24 @@ const isObjectDrawn = (objects, objectStates, id) => {
   return !!object;
 };
 
+// Return the index of the script containing the target of a jump. It is usually
+// the current script, but it can be the script of another verb of the object.
+const getJumpScriptId = (scripts, id, target) => {
+  const hasTarget = ([, code]) =>
+    code.some(([address]) => address === parseInt(target, 16));
+
+  if (hasTarget(scripts[id])) {
+    return id;
+  }
+
+  const scriptId = scripts.findIndex(hasTarget);
+  return scriptId === -1 ? id : scriptId;
+};
+
 export {
   getObjectName,
   getActorDirection,
   getObjectPreposition,
   isObjectDrawn,
+  getJumpScriptId,
 };
