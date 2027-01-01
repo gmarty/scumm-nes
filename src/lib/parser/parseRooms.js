@@ -5,6 +5,7 @@ import parsePalette from './parsePalette.js';
 import parseRoomAttributes from './room/parseRoomAttributes.js';
 import parseRoomBoxes from './room/parseRoomBoxes.js';
 import parseRoomMatrix from './room/parseRoomMatrix.js';
+import parseRoomObjectImage from './room/parseRoomObjectImage.js';
 import parseRoomObjectScripts from './room/parseRoomObjectScripts.js';
 import parseScriptCode from './parseScriptCode.js';
 
@@ -208,8 +209,6 @@ const parseRooms = (arrayBuffer, i = 0, offset = 0, characters = {}) => {
 
     // @todo Set the end of the ArrayBuffer slice.
     const objectsParser = new Parser(arrayBuffer.slice(objectOffs));
-    // @todo Set the end of the ArrayBuffer slice.
-    const objectImagesParser = new Parser(arrayBuffer.slice(objectImageOffs));
 
     // Object content
     const objectSize = objectsParser.getUint16();
@@ -272,47 +271,20 @@ const parseRooms = (arrayBuffer, i = 0, offset = 0, characters = {}) => {
     );
 
     // Parse object images.
-    let tiles;
-    if (objectImageOffs === objectsStart) {
-      tiles = null;
-    } else {
-      tiles = new Array(objHeight);
-      for (let i = 0; i < objHeight; i++) {
-        tiles[i] = [];
-        let n = 0;
-        while (n < objWidth) {
-          const loop = objectImagesParser.getUint8();
-          if (loop & 0x80) {
-            for (let j = 0; j < (loop & 0x7f); j++) {
-              tiles[i][n++] = objectImagesParser.getUint8();
-            }
-          } else {
-            const data = objectImagesParser.getUint8();
-            for (let j = 0; j < (loop & 0x7f); j++) {
-              tiles[i][n++] = data;
-            }
-          }
-        }
-      }
+    let objectImage = { tiles: null, attributes: [], mask: null };
+    if (objectImageOffs !== objectsStart) {
+      objectImage = parseRoomObjectImage(
+        // Some images overlap on the code of the objects.
+        arrayBuffer.slice(objectImageOffs),
+        objWidth,
+        objHeight,
+        masktable.hasMask,
+      );
     }
-
-    // Parse object attrtable override.
-    const attributes = [];
-    if (tiles?.length) {
-      // Is that this length number of bytes to parse?
-      for (let i = 0; i < (objWidth >> 1) * (objHeight >> 1); i++) {
-        attributes.push(objectImagesParser.getUint8());
-      }
-    }
-
-    const objectImage = { tiles, attributes };
     objectImages.push(objectImage);
 
-    // @todo Implement mask tables for object images.
-
-    // @fixme This does not account for object scripts.
-    if (objectCodeMap.to < objectOffs + objectImagesParser.pointer) {
-      objectCodeMap.to = objectOffs + objectImagesParser.pointer;
+    if (objectCodeMap.to < objectOffs + objectSize) {
+      objectCodeMap.to = objectOffs + objectSize;
     }
 
     // Calculate the number of object script given the value of object name offset.
