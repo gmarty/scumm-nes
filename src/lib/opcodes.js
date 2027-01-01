@@ -348,7 +348,7 @@ const varNames = [
   'VAR_ACTOR_RANGE_MIN',
   /* 20 */
   'VAR_ACTOR_RANGE_MAX',
-  null,
+  'VAR_CURSORSTATE',
   null,
   'VAR_CAMERA_MIN_X',
   /* 24 */
