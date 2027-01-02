@@ -266,7 +266,7 @@ const parseRooms = (arrayBuffer, i = 0, offset = 0, characters = {}) => {
 
     // Parse object scripts.
     const { scripts } = parseRoomObjectScripts(
-      arrayBuffer.slice(objectOffs, objectOffs + objectSize),
+      arrayBuffer.slice(objectOffs),
       characters,
     );
 
