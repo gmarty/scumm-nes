@@ -121,8 +121,13 @@ const parseTitles = (arrayBuffer, i = 0, offset = 0) => {
 
   assert(endOfData === 0xff, 'endOfData is not 0xff.');
 
+  // The palette and the end of data byte follow the attributes.
+  assert(
+    parser.pointer + 17 === arrayBuffer.byteLength,
+    'Title size does not match chunk size.',
+  );
+
   // metadata.decompressedSize = gfx.length;
-  metadata.size = parser.pointer;
 
   return {
     metadata,
