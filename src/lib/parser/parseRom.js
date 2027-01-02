@@ -9,6 +9,7 @@ import parseSprdesc from './costumes/parseSprdesc.js';
 import parseSprlens from './costumes/parseSprlens.js';
 import parseSproffs from './costumes/parseSproffs.js';
 import parseSprdata from './costumes/parseSprdata.js';
+import parseCharsets from './parseCharsets.js';
 import parsePreps from './parsePreps.js';
 import parseTitles from './parseTitles.js';
 
@@ -24,6 +25,7 @@ const parseRom = (arrayBuffer, res) => {
   const sproffs = [];
   const sprlens = [];
   const sprdata = [];
+  const charset = [];
   const preps = [];
   const titles = [];
 
@@ -131,6 +133,15 @@ const parseRom = (arrayBuffer, res) => {
 
   // @todo Assert that the highest value of sproffs is within sprdata.
 
+  for (let i = 0; i < res?.charset?.length; i++) {
+    const [offset, length] = res.charset[i];
+
+    const buffer = arrayBuffer.slice(offset, offset + length);
+    const item = parseCharsets(buffer, i, offset, res.characters);
+    item.buffer = buffer;
+    charset.push(item);
+  }
+
   for (let i = 0; i < res?.preplist?.length; i++) {
     const [offset, length] = res.preplist[i];
 
@@ -162,6 +173,7 @@ const parseRom = (arrayBuffer, res) => {
     sproffs,
     sprlens,
     sprdata,
+    charset,
     preps,
     titles,
   };

@@ -15,17 +15,17 @@ Portion of the code comes from [ScummVM](https://github.com/scummvm) and [Maniac
 
 It currently supports:
 
-| Resource       | Parser         | Serialiser   | UI Editor         |
-| -------------- | -------------- | ------------ | ----------------- |
-| Graphics       | ✅             | ❌           | ❌                |
-| Rooms          | ✅ (partial)   | ✅ (partial) | ❌ (palette only) |
-| Title screens  | ✅             | ❌ (partial) | ❌ (palette only) |
-| Scripts        | ✅             | ❌           | ❌                |
-| Sounds         | ❌             | ❌           | ❌                |
-| Costumes       | ✅             | ❌           | ❌                |
-| Initial States | ✅             | ❌           | ❌                |
-| Charset        | ❌ (hardcoded) | ❌           | ❌                |
-| Prepositions   | ✅             | ✅           | ❌                |
+| Resource       | Parser       | Serialiser   | UI Editor         |
+| -------------- | ------------ | ------------ | ----------------- |
+| Graphics       | ✅           | ❌           | ❌                |
+| Rooms          | ✅ (partial) | ✅ (partial) | ❌ (palette only) |
+| Title screens  | ✅           | ❌ (partial) | ❌ (palette only) |
+| Scripts        | ✅           | ❌           | ❌                |
+| Sounds         | ❌           | ❌           | ❌                |
+| Costumes       | ✅           | ❌           | ❌                |
+| Initial States | ✅           | ❌           | ❌                |
+| Charset        | ✅           | ❌           | ❌                |
+| Prepositions   | ✅           | ✅           | ❌                |
 
 Parsers are used to view the resources. Serialisers allows the modification of the resources to create new ROM hacks. The UI Editor column indicates resources that can be modified using the app.
 
@@ -95,7 +95,7 @@ Then deploy the content of the `dist` folder.
 
 - Use Typescript.
 - Write more tests.
-- Parse more resource types (charset, sounds...).
+- Parse more resource types (sounds...).
 - Make more elements modifiable.
 - QoF improvements (store the ROM files locally...)
 
